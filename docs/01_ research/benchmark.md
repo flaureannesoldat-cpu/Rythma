@@ -99,3 +99,41 @@ Les points faibles :
 - Fonctionnalites sociales limitees
 - Commaunaute de decouverte non presente
 - Moins social
+
+## Analyse des fonctionnalites
+
+| Fonctionnalites              | Last.FM | MusicBoard | RateYourMusic (RYM) | Spotify | Apple Music | Notre projet |
+|------------------------------|---------|------------|---------------------|---------|-------------|--------------|
+| **Tracking**                 | ✅       | ❌         | ❌                  | ✅      | ✅           | ?            |
+| **Recommendatons sociales**  | ✅       | ✅         | ⚠️                  | ⚠️      | ⚠️           | ✅            |
+| **Playlists collaboratives** | ❌       | ✅         | ❌                  | ✅      | ✅           | ?            |
+| **Systeme de notations**     | ✅       | ✅         | ✅                  | ❌      | ❌           | ?            |
+| **Filtres avances**          | ⚠️       | ⚠️         | ✅                  | ❌      | ❌           | ✅            |
+| **Ecoute integree**          | ❌       | ❌         | ❌                  | ✅      | ✅           | ?            |
+| **Communaute active**        | ⚠️       | ❌         | ✅                  | ⚠️      | ⚠️           | ?            |
+| **Interface moderne**        | ❌       | ✅         | ❌                  | ✅      | ✅           | ?            |
+| **Decouverte par filtre**    | ⚠️       | ⚠️         | ⚠️                  | ❌      | ❌           | ✅            |
+
+## Analyse des opportunites 
+
+### 1. Les fonctionnalites manquantes
+- Systeme de filtre accessible
+- Vraie decouverte sociale autre que des tops 50 algorithmiques
+
+### 2. Les avantages potentiels compare a la concurrence
+- Filtres intelligents et accessibles
+    - Genre, sous genre, humeur, annee, instrument
+    - Interface intuitive
+    - Combinaison de filtre et sauvegarde 
+- Recommendation sociale et algorithmique
+    - Base sur les partages et les likes des utilisateurs similaires
+    - Transparence sur l'origine des recommendations et possibilite de choisir entre recommendations sociale et recommendations algorithmique
+- Compatibilite
+    - S'integre avec Spotify, Apple Music et Deezer 
+    - Focus sur la decouverte et non forcement l'ecoute car les plateformes existe deja
+    - Recompense pour les personnes qui partage beaucoup
+
+### 3. Les defis a venir
+- Ne pas heberger de musique mais plutot linke vers Spotify ou Apple Music
+- Utiliser les APIs officielle (Spotify Web API, Apple Music API)
+- Positionner commme outils de decouverte
