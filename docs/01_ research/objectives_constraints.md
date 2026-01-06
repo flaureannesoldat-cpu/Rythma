@@ -66,7 +66,6 @@
 
   * Interface simple, mobile-first et intuitive.
   * Parcours utilisateur efficace et rapide.
-  * Accessibilité minimale (contraste, lisibilité).
 
 * **Ressources**
 
