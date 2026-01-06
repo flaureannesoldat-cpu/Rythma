@@ -21,4 +21,4 @@ Pour garder un historique clair et cohérent, chaque commit doit suivre la struc
 
 ## Description
 
-- Courte phrase expliquant le changement au **présent**.
+Courte phrase expliquant le changement au **présent**.
