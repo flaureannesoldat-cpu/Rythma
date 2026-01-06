@@ -1,0 +1,1 @@
+Norme de commit : type[name] : description
