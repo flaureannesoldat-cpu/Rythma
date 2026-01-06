@@ -1,42 +1,74 @@
 # 1. Objectifs mesurables
-### Ce qu’on veut faire avec ce projet
+## Ce qu’on veut faire avec ce projet
 
-- **Découverte musicale** : aider les utilisateurs à écouter des morceaux, artistes et genres qu’ils ne connaissent pas.  
-  *Indicateur : nombre de morceaux/genres différents écoutés par utilisateur.*
+- **Découverte musicale** : aider les utilisateurs à écouter des morceaux, artistes et genres qu’ils ne connaissent pas.
 
-- **Interactions sociales** : encourager likes, commentaires et partages autour des musiques.  
-  *Indicateur : taux d’interaction par utilisateur.*
+  - Action : proposer des morceaux partagés par les autres utilisateurs
+  - Indicateur : nombre de morceaux/genres différents écoutés par utilisateur.
 
-- **Partage et recommandations** : donner envie de partager ses découvertes avec la communauté.  
-  *Indicateur : nombre de partages créés.*
+- **Interactions sociales** : encourager likes, commentaires et posts autour des musiques.
 
-- **Communauté active** : créer un réseau où les utilisateurs reviennent régulièrement.  
-  *Indicateur : nombre d’utilisateurs actifs quotidiens.*
+  - Action : likes et commentaires sur les posts
+  - Indicateur : taux d’interaction par utilisateur.
+
+- **Partage et recommandations** : donner envie de partager ses découvertes avec la communauté.
+
+  - Action : publier un morceau ou une playlist
+  - Indicateur : nombre de posts créés.
+
+- **Communauté active** : créer un réseau où les utilisateurs reviennent régulièrement.
+  - Action : fil d’actualité musical, abonnement
+  - Indicateur : nombre d’utilisateurs actifs quotidiens.
 
 ---
 
 # 2. Hypothèses
-### Ce qu’on pense vrai pour que le projet marche
+## Ce qu’on pense vrai pour que le projet marche
 
-- Les utilisateurs ont envie de découvrir de nouvelles musiques.
-- Découvrir de la musique grâce aux autres est plus intéressant que seulement avec des algorithmes.
-- Les utilisateurs veulent réagir et échanger autour de la musique.
+* **Hypothèse 1** : les utilisateurs veulent découvrir de nouvelles musiques.
+* **Hypothèse 2** : la découverte grâce aux autres est plus intéressant que avec l’algorithme pur.
+* **Hypothèse 3** : les utilisateurs veulent réagir et échanger autour de la musique.
+* **Hypothèse 4** : des notifications pertinentes et une interface intuitive augmentent l’engagement.
 
 ---
 
 # 3. Risques
-### Ce qui peut poser problème
+## Ce qui peut poser problème
 
-- Les utilisateurs regardent le contenu sans liker ou commenter.
-- Les mêmes musiques reviennent trop souvent.
-- Il n’y a pas assez d’utilisateurs au début pour créer de l’activité.
+### Faible interaction
+
+**Problème** : Les utilisateurs regardent le contenu sans liker ou commenter.
+
+### Répétition des mêmes musiques
+
+**Problème** : Les mêmes musiques reviennent trop souvent.
+
+### Manque d’utilisateurs au lancement
+
+**Problème** : Pas assez d’utilisateurs au début pour créer de l’activité.
 
 ---
 
 # 4. Contraintes
 ### Les limites du projet
 
-- **Légal** : on doit respecter les droits d’auteur.
-- **Technique** : le projet dépend d’API externes.
-- **UX** : l’application doit rester simple et facile à utiliser.
-- **Ressources** : on est une petite équipe avec peu de temps.
+* **Légal**
+
+  * Respect des droits d’auteur.
+  * Utilisation des APIs officielles (Spotify, Deezer)
+
+* **Technique**
+
+  * Dépendance aux APIs externes.
+  * Scalabilité limitée par la petite équipe.
+
+* **UX**
+
+  * Interface simple, mobile-first et intuitive.
+  * Parcours utilisateur efficace et rapide.
+  * Accessibilité minimale (contraste, lisibilité).
+
+* **Ressources**
+
+  * Petite équipe.
+  * Temps limité (4 semaines).
