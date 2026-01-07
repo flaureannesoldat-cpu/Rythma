@@ -2,7 +2,7 @@
 
 ## Étapes clés
 
-### 1. Arrivée / Landing
+### 1. Arrivée / Création de compte
 
 **Objectif** : Comprendre rapidement la proposition de valeur et s'inscrire ou se connecter.
 **Touchpoints** : page d'accueil, bouton Se connecter / S'inscrire, options OAuth (Google, etc.).

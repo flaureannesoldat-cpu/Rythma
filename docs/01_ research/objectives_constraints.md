@@ -66,7 +66,7 @@
 
 - **UX**
 
-  - Interface simple, mobile-first et intuitive.
+  - Interface simple et intuitive.
   - Parcours utilisateur efficace et rapide.
 
 - **Ressources**
