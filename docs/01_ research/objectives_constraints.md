@@ -1,5 +1,7 @@
-# 1. Objectifs mesurables
-## Ce qu’on veut faire avec ce projet
+# Contraintes objectives
+
+## Objectifs mesurables
+### Ce qu’on veut faire avec ce projet
 
 - **Découverte musicale** : aider les utilisateurs à écouter des morceaux, artistes et genres qu’ils ne connaissent pas.
 
@@ -22,8 +24,8 @@
 
 ---
 
-# 2. Hypothèses
-## Ce qu’on pense vrai pour que le projet marche
+## Hypothèses
+### Ce qu’on pense vrai pour que le projet marche
 
 * **Hypothèse 1** : les utilisateurs veulent découvrir de nouvelles musiques.
 * **Hypothèse 2** : la découverte grâce aux autres est plus intéressant que avec l’algorithme pur.
@@ -32,8 +34,8 @@
 
 ---
 
-# 3. Risques
-## Ce qui peut poser problème
+## Risques
+### Ce qui peut poser problème
 
 ### Faible interaction
 
@@ -49,25 +51,25 @@
 
 ---
 
-# 4. Contraintes
+## Contraintes
 ### Les limites du projet
 
-* **Légal**
+- **Légal**
 
-  * Respect des droits d’auteur.
-  * Utilisation des APIs officielles (Spotify, Deezer)
+  - Respect des droits d’auteur.
+  - Utilisation des APIs officielles (Spotify, Deezer)
 
-* **Technique**
+- **Technique**
 
-  * Dépendance aux APIs externes.
-  * Scalabilité limitée par la petite équipe.
+  - Dépendance aux APIs externes.
+  - Scalabilité limitée par la petite équipe.
 
-* **UX**
+- **UX**
 
-  * Interface simple, mobile-first et intuitive.
-  * Parcours utilisateur efficace et rapide.
+  - Interface simple, mobile-first et intuitive.
+  - Parcours utilisateur efficace et rapide.
 
-* **Ressources**
+- **Ressources**
 
-  * Petite équipe.
-  * Temps limité (4 semaines).
+  - Petite équipe.
+  - Temps limité (4 semaines).
