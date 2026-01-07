@@ -4,7 +4,7 @@
 
 ---
 
-### Inès — 22 ans
+### Inès - 22 ans
 
 - **Profil :** Étudiante ; écoute surtout de la musique chez elle, le soir.
 ---
@@ -24,4 +24,4 @@
 ---
 
 
-- **Points de douleur :** Propositions trop souvent hors de ses goûts ; perte de temps à chercher des morceaux pertinents.
+- **Points de douleur :** Propositions trop souvent hors de ses goûts, perte de temps à chercher des morceaux pertinents.

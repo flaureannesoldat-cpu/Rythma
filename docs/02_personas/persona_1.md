@@ -4,7 +4,7 @@
 
 ---
 
-### Gaëtan — 20 ans
+### Gaëtan - 20 ans
 
 - **Profil :** Étudiant ; écoute de la musique principalement lors de ses trajets ou en effectuant des tâches.
 ---
