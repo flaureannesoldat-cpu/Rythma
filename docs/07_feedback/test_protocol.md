@@ -16,3 +16,16 @@
     - Vous souhaitez decouvrir de nouveaux artistes dans vos genre musical prefere. Decrivez votre parcours de decouverte et commentez votre experience.
     - Est-ce que votre experience etait intuitif ?
 
+### 5. Presentation des morceaux 
+    - Comment sont presentes les morceaux ou artistes dans les resultats ?
+    - Les informations affiche (titre, artiste) et sonores sont-elles suffisantes pour vous aider a choisir ?
+
+### 6. Lecture et apercu
+    - Avez-vous pu ecouter un extrait ?
+    - Comment s'est deroule cette experience ?
+    - Le lecteur audio dans la partie discovery est-il facile a utiliser ?
+
+### 7. Experience globale
+    - Apres avoir parcouru l'application, quelle est votre impression generale ?
+    - Recommenderiez-vous cette application pour decouvrir de nouvelle musiques ?
+    - Quelles ameliorations suggerez-vous ?
