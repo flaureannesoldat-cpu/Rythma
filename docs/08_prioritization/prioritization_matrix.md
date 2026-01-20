@@ -1,7 +1,6 @@
 # Prioritization matrix
 
 ### 1. Indispensable
-Fonctionnalités indispensables au fonctionnement du MVP :
     -Page d'accueil.
     -Inscription et connexion utilisateur.
     -Accès au feed principal.
