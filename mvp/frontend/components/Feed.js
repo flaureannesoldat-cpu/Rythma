@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { Star } from "lucide-react";
 
@@ -6,25 +7,60 @@ export default function Feed() {
     const [isOpen, setIsOpen] = useState(false);
     const [rating, setRating] = useState(null);
     const [comment, setComment] = useState("");
+    const [error, setError] = useState("");
 
+    const username = "Unkown (à changer)";
+
+    const handleSubmitPost = async (e) => {
+        e.preventDefault();
+
+        if (!rating || comment.trim() === "") {
+            setError("Merci de mettre une note et un commentaire !");
+            return;
+        };
+
+        const postData = {
+            user: username,
+            rating,
+            comment,
+            createdAt: new Date().toISOString(),
+        };
+
+        try {
+            const res = await fetch("/api/posts", {
+                method:"POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(postData)
+            });
+
+            if (!res.ok) {
+                throw new Error("Erreur serveur");
+            }
+
+            const data = await res.json();
+            console.log("Post enregistré :", data);
+
+            alert("Post créé (Ouais c degeux, mais c'est le but)");
+            handleModal();
+        } catch (err) {
+            setError("Erreur lors de la création de la publication");
+        };
+    };
 
     const handleModal = () => {
         setIsOpen(!isOpen);
-        setComment("")
-        setRating(null)
-    };
-
-    const handleSubmitPost = (e) => {
-        e.preventDefault();
-        alert("Post créé (Ouais c degeux, mais c'est le but)");
-        handleModal()
+        setComment("");
+        setRating(null);
+        setError("")
     };
 
     return (
         <div>
             <button
                 onClick={handleModal}
-                className="cursor-pointer m-5 px-4 py-2 text-sm hover:bg-gray-700"
+                className="cursor-pointer m-5 px-4 py-2 text-sm hover:bg-gray-700 text-xl"
             >
                 + Créer un post
             </button>
@@ -34,7 +70,7 @@ export default function Feed() {
                     <div className="bg-white p-6">
                         <h1 className="items-center justify-center text-black">Nouveau post</h1>
                         <form 
-                            className="flex flex-col"
+                            className="flex flex-col items-center"
                             onSubmit={handleSubmitPost}
                         >
                             <h1 className="m-5 p-10 bg-gray-200 text-black">Musique</h1>
@@ -71,12 +107,13 @@ export default function Feed() {
                                     onClick={handleModal}
                                 >
                                     Annuler
-                            </button>
-                        </div>
+                                </button>
+                            </div>
+                            {error && <p className="text-red-500 justify-center">{error}</p>}
                         </form>
                     </div>
                 </div>
             )}
         </div>
-    )
-}
+    );
+};
