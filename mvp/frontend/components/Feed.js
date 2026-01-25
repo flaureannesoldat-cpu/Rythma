@@ -1,100 +1,82 @@
 "use client";
 import { useState } from "react";
+import { Star } from "lucide-react";
 
 export default function Feed() {
-    const [counter, setCounter] = useState(0);
     const [isOpen, setIsOpen] = useState(false);
+    const [rating, setRating] = useState(null);
+    const [comment, setComment] = useState("");
 
-    const handleOpenModal = () => {
-        setIsOpen(true);
-    };
 
-    const handleCloseModal = () => {
-        setIsOpen(false);
+    const handleModal = () => {
+        setIsOpen(!isOpen);
+        setComment("")
+        setRating(null)
     };
 
     const handleSubmitPost = (e) => {
         e.preventDefault();
         alert("Post créé (Ouais c degeux, mais c'est le but)");
-        setCounter(counter + 1);
-        setIsOpen(false);
+        handleModal()
     };
 
-  return (
-    <>
-      <h1 className="mb-4 text-xl font-bold">
-        Ça c'est le feed
-      </h1>
+    return (
+        <div>
+            <button
+                onClick={handleModal}
+                className="cursor-pointer m-5 px-4 py-2 text-sm hover:bg-gray-700"
+            >
+                + Créer un post
+            </button>
 
-      <button
-        onClick={handleOpenModal}
-        className="cursor-pointer border border-black px-4 py-2 text-sm hover:bg-gray-100"
-      >
-        + Créer un post
-      </button>
-
-      <h1 className="mt-4">Posts créés : {counter}</h1>
-
-      {isOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50">
-          <div className="w-[90%] max-w-md border border-black bg-white p-4">
-            <h2 className="mb-4 text-lg font-bold">
-              Nouveau post
-            </h2>
-
-            <form onSubmit={handleSubmitPost} className="flex flex-col gap-3">
-              {/* Musique */}
-              <input
-                type="text"
-                placeholder="Nom de la musique"
-                className="border border-black px-2 py-1 text-sm"
-              />
-
-              <input
-                type="text"
-                placeholder="Artiste"
-                className="border border-black px-2 py-1 text-sm"
-              />
-
-              <select className="border border-black px-2 py-1 text-sm">
-                <option value="">Note</option>
-                <option>⭐</option>
-                <option>⭐⭐</option>
-                <option>⭐⭐⭐</option>
-                <option>⭐⭐⭐⭐</option>
-                <option>⭐⭐⭐⭐⭐</option>
-              </select>
-
-              <textarea
-                placeholder="Description"
-                className="border border-black px-2 py-1 text-sm"
-              />
-
-              <input
-                type="file"
-                className="text-sm"
-              />
-
-              <div className="mt-2 flex gap-2">
-                <button
-                  type="submit"
-                  className="border border-black px-3 py-1 text-sm hover:bg-gray-100"
-                >
-                  Publier
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleCloseModal}
-                  className="border border-black px-3 py-1 text-sm hover:bg-gray-100"
-                >
-                  Annuler
-                </button>
-              </div>
-            </form>
-          </div>
+            {isOpen && (
+                <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+                    <div className="bg-white p-6">
+                        <h1 className="items-center justify-center text-black">Nouveau post</h1>
+                        <form 
+                            className="flex flex-col"
+                            onSubmit={handleSubmitPost}
+                        >
+                            <h1 className="m-5 p-10 bg-gray-200 text-black">Musique</h1>
+                            <div className="flex">
+                                {[1,2,3,4,5].map((star) => (
+                                    <button 
+                                        type="button" 
+                                        className="cursor-pointer" 
+                                        key={star} 
+                                        onClick={() => setRating(star)}
+                                    >
+                                        {rating >= star ? <Star fill="black" color="black"/> : <Star color="gray"/>}
+                                    </button>
+                                ))}
+                            </div>
+                            <h1 className="text-black">Note : {rating===null ? "Aucune" : `${rating} étoiles`}</h1>
+                            <textarea
+                                rows={3}
+                                value={comment}
+                                onChange={(e) => setComment(e.target.value)}
+                                placeholder="Ton ressenti sur ce son ..."
+                                className="my-4 border border-black text-black resize-none"
+                            />
+                            <div className="flex gap-4">
+                                <button 
+                                    type="submit"
+                                    className="cursor-pointer text-black" 
+                                >
+                                    Publier
+                                </button>
+                                <button 
+                                    type="button"
+                                    className="cursor-pointer text-black" 
+                                    onClick={handleModal}
+                                >
+                                    Annuler
+                            </button>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </div>
-      )}
-    </>
-  );
+    )
 }
