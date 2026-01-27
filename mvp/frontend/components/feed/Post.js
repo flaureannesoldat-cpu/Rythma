@@ -27,7 +27,7 @@ export default function Post() {
         };
 
         try {
-            const res = await fetch("/api/feed/posts", {
+            const res = await fetch("http://localhost:3001/api/feed/posts", {
                 method:"POST",
                 headers: {
                     "Content-Type": "application/json"
