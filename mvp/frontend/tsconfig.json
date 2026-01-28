@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "../../../B-TBM-100-MPL-1-1-productdesignhackathon-4/page_old.tsx"  ],
   "exclude": ["node_modules"]
 }
