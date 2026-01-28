@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server');
 
-async function addPost( rating, comment) {
+async function addPost( rating, comment, user) {
     try {
         const pool = getPool();
         const result = await pool.execute(
-            'INSERT INTO post (rating, comment ) VALUES (?, ?)',
-            [rating, comment]
+            'INSERT INTO post (rating, comment, user ) VALUES (?, ?, ?)',
+            [rating, comment, user]
         );
         return result;
     } catch (err) {
@@ -20,7 +20,7 @@ router.post('/', async (req, res) => {
     try {
         console.log('[*] Requête post reçue :', req.body);
 
-        const {rating, comment} = req.body;
+        const {rating, comment, user} = req.body;
 
         if (!rating || !comment) {
             return res.status(400).json({
@@ -29,7 +29,7 @@ router.post('/', async (req, res) => {
             });
         }
 
-        const result = await addPost(rating, comment);
+        const result = await addPost(rating, comment, user);
 
         return res.json({
             success: true,
@@ -38,6 +38,9 @@ router.post('/', async (req, res) => {
         });
     } catch (err) {
         console.error('[!] Post error', err);
+        return res.status(500).json({
+            success: false,
+            error: 'Erreur de post'});
 
     }
 });
