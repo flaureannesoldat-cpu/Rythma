@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import { Star, Plus, X } from "lucide-react";
 
 export default function Post() {
@@ -8,6 +9,7 @@ export default function Post() {
     const [rating, setRating] = useState(null);
     const [comment, setComment] = useState("");
     const [error, setError] = useState("");
+    const [posts, setPosts] = useState([]);
 
     const username = "Unkown (à changer)";
 
@@ -42,8 +44,15 @@ export default function Post() {
             const data = await res.json();
             console.log("Post enregistré :", data);
 
-            alert("Post créé");
-            handleModal();
+            //alert("Post créé");
+            //handleModal();
+
+            fetchPosts();        
+            setIsOpen(false);   
+            setComment("");
+            setRating(null);
+            setError("");
+
         } catch (err) {
             setError("Erreur lors de la création de la publication");
         };
@@ -56,6 +65,20 @@ export default function Post() {
         setError("")
     };
 
+    const fetchPosts = async () => {
+        try {
+            const res = await fetch("http://localhost:3001/api/feed/posts");
+            const data = await res.json();
+            setPosts(data);
+        } catch (err) {
+            console.error("Erreur posts", err);
+        }
+    };
+
+    useEffect(() => {
+        fetchPosts();
+    }, []);
+
     return (
         <div>
             <button
@@ -64,6 +87,39 @@ export default function Post() {
             >
                 <Plus size={36} className="text-black"/>
             </button>
+
+
+
+            <div className="max-w-xl mx-auto mt-10 space-y-4">
+                {posts.length === 0 && (
+                    <p className="text-gray-400 text-center">
+                        Aucun post pour le moment
+                    </p>
+                )}
+
+                {posts.map((post, index) => (
+                    <div
+                        key={index}
+                        className="bg-[#2e2e2e] p-4 rounded-xl border border-white/10 text-white"
+                    >
+                    <div className="flex justify-between mb-2">
+                        <span className="font-semibold">{post.user}</span>
+                        <span className="text-[#18B309] font-bold">
+                            {post.rating}/5
+                        </span>
+                    </div>
+
+                    <p className="text-gray-300">{post.comment}</p>
+
+                    <p className="text-xs text-gray-500 mt-2">
+                        {new Date(post.createdAt).toLocaleString()}
+                    </p>
+                </div>
+                ))}
+            </div>
+
+            
+
 
             {isOpen && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50">
