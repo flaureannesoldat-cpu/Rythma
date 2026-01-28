@@ -14,6 +14,9 @@ export default function Settings() {
   const [bioInput, setBioInput] = useState("");
   const [activeSection, setActiveSection] = useState("profile");
   const [favoriteMusics, setFavoriteMusics] = useState<string[]>([]);
+  const [theme, setTheme] = useState("dark"); // "dark" ou "light"
+  const [language, setLanguage] = useState("Français");
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Charger l'image de profil et le pseudo depuis localStorage au montage
@@ -86,7 +89,7 @@ export default function Settings() {
             height: 72,
           }}>
           <img 
-            src={activeSection === "profile" ? "/User1.png" : "/Music2.png"}
+            src={activeSection === "profile" ? "/User1.png" : activeSection === "music" ? "/Music2.png" : "/SettingsW.png"}
             alt="Logo" 
             style={{
               width: "100%",
@@ -106,7 +109,7 @@ export default function Settings() {
             fontWeight: 400,
             color: "rgba(215, 215, 215, 1)",
           }}>
-          {activeSection === "profile" ? "Modifier le profil" : "Musiques préférées"}
+          {activeSection === "profile" ? "Modifier le profil" : activeSection === "music" ? "Musiques préférées" : "Paramètres"}
         </div>
 
         {activeSection === "music" && (
@@ -241,6 +244,203 @@ export default function Settings() {
                 Et recevoir des recommandations adaptés
               </div>
             </div>
+          </>
+        )}
+
+        {activeSection === "settings" && (
+          <>
+            {/* Titre Apparence */}
+            <div
+              style={{
+                position: "absolute",
+                left: 60,
+                top: 290,
+                fontSize: 38,
+                fontWeight: 500,
+                color: "rgba(255, 255, 255, 1)",
+              }}>
+              Apparence
+            </div>
+
+            {/* Option Sombre */}
+            <div
+              onClick={() => setTheme("dark")}
+              style={{
+                position: "absolute",
+                left: 60,
+                top: 360,
+                width: 160,
+                height: 180,
+                borderRadius: 20,
+                backgroundColor: "rgba(58, 61, 69, 1)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                gap: 5,
+                transition: "all 0.2s ease",
+              }}>
+              <img
+                src="/Dark.png"
+                alt="Dark"
+                style={{
+                  width: 138,
+                  height: 136,
+                  objectFit: "contain",
+                }}
+              />
+              <span
+                style={{
+                  fontSize: 20,
+                  fontWeight: 500,
+                  color: "rgba(255, 255, 255, 1)",
+                }}>
+                Sombre
+              </span>
+            </div>
+
+            {/* Bordure verte/grise Sombre - AJUSTABLE */}
+            {theme === "dark" && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 80,  // Ajustez ce left pour déplacer horizontalement
+                  top: 363,  // Ajustez ce top pour déplacer verticalement
+                  width: 120,  // Ajustez ce width pour la largeur de la bordure
+                  height: 132,  // Ajustez ce height pour la hauteur de la bordure
+                  borderRadius: 20,  // Ajustez le borderRadius pour les coins
+                  border: "4px solid rgba(76, 175, 80, 1)",
+                  pointerEvents: "none",
+                  transition: "all 0.2s ease",
+                }}
+              />
+            )}
+            {theme !== "dark" && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 80,
+                  top: 363,
+                  width: 120,
+                  height: 132,
+                  borderRadius: 20,
+                  border: "4px solid rgba(100, 100, 100, 0.3)",
+                  pointerEvents: "none",
+                  transition: "all 0.2s ease",
+                }}
+              />
+            )}
+
+            {/* Option Clair */}
+            <div
+              onClick={() => setTheme("light")}
+              style={{
+                position: "absolute",
+                left: 260,
+                top: 360,
+                width: 160,
+                height: 180,
+                borderRadius: 20,
+                backgroundColor: "rgba(58, 61, 69, 1)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                gap: 8,
+                transition: "all 0.2s ease",
+              }}>
+              <img
+                src="/Clair.png"
+                alt="Light"
+                style={{
+                  width: 140,
+                  height: 140,
+                  objectFit: "contain",
+                }}
+              />
+              <span
+                style={{
+                  fontSize: 20,
+                  fontWeight: 500,
+                  color: "rgba(255, 255, 255, 1)",
+                }}>
+                Clair
+              </span>
+            </div>
+
+            {/* Bordure verte/grise Clair - AJUSTABLE */}
+            {theme === "light" && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 278,  // Ajustez ce left pour déplacer horizontalement
+                  top: 360,  // Ajustez ce top pour déplacer verticalement
+                  width: 126,  // Ajustez ce width pour la largeur de la bordure
+                  height: 133,  // Ajustez ce height pour la hauteur de la bordure
+                  borderRadius: 20,  // Ajustez le borderRadius pour les coins
+                  border: "4px solid rgba(76, 175, 80, 1)",
+                  pointerEvents: "none",
+                  transition: "all 0.2s ease",
+                }}
+              />
+            )}
+            {theme !== "light" && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 280,
+                  top: 360,
+                  width: 120,
+                  height: 132,
+                  borderRadius: 20,
+                  border: "4px solid rgba(100, 100, 100, 0.3)",
+                  pointerEvents: "none",
+                  transition: "all 0.2s ease",
+                }}
+              />
+            )}
+
+            {/* Titre Langage */}
+            <div
+              style={{
+                position: "absolute",
+                left: 60,
+                top: 610,
+                fontSize: 38,
+                fontWeight: 500,
+                color: "rgba(255, 255, 255, 1)",
+              }}>
+              Langage
+            </div>
+
+            {/* Menu déroulant Langage */}
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              style={{
+                position: "absolute",
+                left: 60,
+                top: 680,
+                width: 400,
+                height: 60,
+                borderRadius: 15,
+                border: "2px solid rgba(100, 100, 100, 0.3)",
+                outline: "none",
+                paddingLeft: 20,
+                paddingRight: 20,
+                fontSize: 20,
+                fontWeight: 400,
+                backgroundColor: "rgba(58, 61, 69, 1)",
+                color: "rgba(255, 255, 255, 1)",
+                cursor: "pointer",
+                boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)",
+              }}>
+              <option value="Français" style={{ backgroundColor: "rgba(58, 61, 69, 1)", color: "rgba(255, 255, 255, 1)" }}>
+                Français
+              </option>
+            </select>
           </>
         )}
 
@@ -515,9 +715,103 @@ export default function Settings() {
         )}
       </div>
 
+      {/* Modal de déconnexion personnalisée */}
+      {showLogoutModal && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(0, 0, 0, 0.7)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1000,
+          }}>
+          <div
+            style={{
+              width: 500,
+              height: 250,
+              backgroundColor: "rgba(58, 61, 69, 1)",
+              borderRadius: 25,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 40,
+              gap: 30,
+              boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.5)",
+            }}>
+            {/* Titre de la modal */}
+            <div
+              style={{
+                fontSize: 28,
+                fontWeight: 500,
+                color: "rgba(255, 255, 255, 1)",
+                textAlign: "center",
+              }}>
+              Êtes-vous sûr de vouloir vous déconnecter ?
+            </div>
+
+            {/* Boutons */}
+            <div
+              style={{
+                display: "flex",
+                gap: 20,
+              }}>
+              {/* Bouton Annuler */}
+              <button
+                onClick={() => setShowLogoutModal(false)}
+                style={{
+                  width: 150,
+                  height: 50,
+                  borderRadius: 15,
+                  border: "2px solid rgba(190, 190, 190, 1)",
+                  backgroundColor: "transparent",
+                  color: "rgba(255, 255, 255, 1)",
+                  fontSize: 18,
+                  fontWeight: 500,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}>
+                Annuler
+              </button>
+
+              {/* Bouton Déconnecter */}
+              <button
+                onClick={() => {
+                  // Nettoyer le localStorage
+                  localStorage.removeItem("userProfileImage");
+                  localStorage.removeItem("userUsername");
+                  localStorage.removeItem("userHandle");
+                  // Rediriger vers la page d'accueil ou de connexion
+                  window.location.href = "/";
+                }}
+                style={{
+                  width: 150,
+                  height: 50,
+                  borderRadius: 15,
+                  border: "none",
+                  backgroundColor: "rgba(228, 76, 76, 1)",
+                  color: "rgba(255, 255, 255, 1)",
+                  fontSize: 18,
+                  fontWeight: 500,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}>
+                Déconnecter
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Sidebar 
         activeSection={activeSection}
         setActiveSection={setActiveSection}
+        onLogoutClick={() => setShowLogoutModal(true)}
       />
 
       <Navbar 
