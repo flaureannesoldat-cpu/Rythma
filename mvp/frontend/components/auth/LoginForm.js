@@ -21,11 +21,6 @@ export default function LoginForm() {
             return;
         };
 
-        if (password.length < 5) {
-            setError("Merci de renforcer ton mot de passe");
-            return;
-        }
-
         try {
             const response = await fetch('http://localhost:3001/api/auth/login', {
             method: 'POST',
@@ -37,7 +32,7 @@ export default function LoginForm() {
 
 
         if (response.ok) {
-            router.push('/profile')
+            router.push('/feed')
         } else {
             setError(data.message || "Erreur lors de la connexion");
         }
@@ -88,7 +83,7 @@ return (
                         </button>
 
                         <div className="text-center text-sm text-gray-500">
-                            <a href="#" className="text-[#18B309] text-md hover:underline">Pas encore de compte ?</a>
+                            <a href="/register" className="text-[#18B309] text-md hover:underline">Pas encore de compte ?</a>
                         </div>
                     </form>
                 </div>
