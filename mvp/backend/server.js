@@ -52,7 +52,7 @@ async function initDatabase() {
 function getPool() {
     return pool;
 }
-module.exports.getPool = getPool;
+
 
 const PORT = 3001;
 initDatabase().then(() => {
@@ -63,3 +63,5 @@ initDatabase().then(() => {
         console.log('[*] Routes chargées : /api/auth/login', '/api/auth/register', '/api/feed/posts');
     });
 });
+
+module.exports.getPool = getPool;

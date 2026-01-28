@@ -16,7 +16,7 @@ async function addPost( rating, comment) {
     }
 }
 
-router.post('/posts', async (req, res) => {
+router.post('/', async (req, res) => {
     try {
         console.log('[*] Requête post reçue :', req.body);
 
@@ -42,4 +42,4 @@ router.post('/posts', async (req, res) => {
     }
 });
 
-module.exports = router ;
+module.exports = router;
