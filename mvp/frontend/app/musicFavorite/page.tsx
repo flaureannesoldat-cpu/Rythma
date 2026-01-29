@@ -3,10 +3,8 @@
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Card } from '@/components/ui/card'
-import { Play, Pause, Trash2, Check, CirclePlus } from "lucide-react"
+import { Play, Pause, Trash2, Check, CirclePlus, X } from "lucide-react"
 
 interface Song {
     name: string
@@ -33,6 +31,12 @@ export default function FavoriteMusic() {
         audioRef.current.play()
     }
 
+    function pause() {
+        if (audioRef.current) {
+            audioRef.current.pause();
+        }
+    }
+
     async function searchSongs() {
         if (!query.trim()) return
 
@@ -46,6 +50,7 @@ export default function FavoriteMusic() {
             )
             const data = await res.json()
             setResults(data?.data?.results || [])
+            setLoading(false)
         } catch {
             setError('Erreur lors de la recherche')
             setLoading(false)
@@ -85,7 +90,10 @@ export default function FavoriteMusic() {
                         <div key={index}>
                             {song ? (
                                 <div className="flex flex-col items-center gap-10">
-                                    <div className="bg-gray-500 border border-white/30 w-80 h-100 rounded-xl p-4 flex flex-col items-center hover:scale-[1.05] transition">
+                                    <div className="bg-[#2e2e2e] border border-white/20 w-80 h-100 rounded-xl p-4 flex flex-col items-center hover:scale-[0.98] transition"
+                                        onMouseEnter={() => play(song.downloadUrl?.[0]?.link)}
+                                        onMouseLeave={() => pause()}
+                                    >
                                         <img
                                             src={song.image?.[0]?.link}
                                             className="w-full h-auto object-cover rounded-xl mb-3"
@@ -98,10 +106,10 @@ export default function FavoriteMusic() {
                                         </div>
                                     </div>
                                     <div 
-                                        className="bg-red-500 p-5 rounded-full cursor-pointer hover:scale-[1.10] transition flex items-center justify-center"
+                                        className="bg-[#C57777] p-5 rounded-full cursor-pointer hover:scale-[1.10] transition flex items-center justify-center"
                                         onClick={() => removeFavorite(index)}
                                     >
-                                        <Trash2 size={24} />
+                                        <Trash2 size={28} color="#872121"/>
                                     </div>
                                 </div>
                             ) : (
@@ -120,68 +128,102 @@ export default function FavoriteMusic() {
                     ))}
                 </div>
 
-                <Dialog open={showSearch} onOpenChange={setShowSearch}>
-                    <DialogContent className="bg-gray-800">
-                        <DialogHeader>
-                            <DialogTitle className="text-white">Search Songs</DialogTitle>
-                        </DialogHeader>
+                {showSearch && (
+                    <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50">
+                        <div className="relative w-full max-w-2xl max-h-[40rem] bg-[#2e2e2e] border border-white/20 p-8 rounded-2xl flex flex-col">
+                            <button
+                                onClick={() => setShowSearch(false)}
+                                className="absolute top-3 right-3 p-1 rounded-lg hover:bg-red-500/30 cursor-pointer transition-colors"
+                            >
+                                <X size={30} color="white" />
+                            </button>
 
-                        <div className="flex gap-2">
-                            <Input
-                                value={query}
-                                onChange={e => setQuery(e.target.value)}
-                                onKeyDown={e => e.key === 'Enter' && searchSongs()}
-                                placeholder="Enter song name"
-                            />
-                            <Button onClick={searchSongs}>Search</Button>
+                            <h1 className="text-white text-3xl font-bold mb-6 text-center">
+                                Recherche une musique
+                            </h1>
+                            <div className="flex gap-3 mb-6">
+                                <Input
+                                    value={query}
+                                    onChange={e => setQuery(e.target.value)}
+                                    onKeyDown={e => e.key === 'Enter' && searchSongs()}
+                                    placeholder="Nom du titre ou de l'artiste"
+                                    className="bg-[#2a2a2a] border-white/10 text-white"
+                                />
+                                <Button
+                                    onClick={searchSongs}
+                                    className="bg-[#18B309] text-black hover:bg-[#148C08] font-semibold cursor-pointer"
+                                >
+                                    Recherche
+                                </Button>
+                            </div>
+
+                            {loading && (
+                                <div className="text-white text-center py-6">
+                                    Recherche en cours…
+                                </div>
+                            )}
+                            {error && (
+                                <div className="text-red-500 text-center py-4">
+                                    {error}
+                                </div>
+                            )}
+
+                            <ScrollArea className="flex-1 overflow-y-auto pr-2">
+                                <div className="grid grid-cols-1 gap-4">
+                                    {results.map((song, index) => (
+                                        <div
+                                            key={index}
+                                            className="flex gap-4 bg-[#2a2a2a] p-4 rounded-xl hover:bg-[#333333] transition"
+                                        >
+                                            <img
+                                                src={song.image?.[0]?.link}
+                                                className="w-24 h-24 rounded-lg"
+                                            />
+                                            <div className="flex-1">
+                                                <div className="text-white font-bold text-lg">
+                                                    {song.name}
+                                                </div>
+                                                <div className="text-gray-400 text-sm mb-3">
+                                                    {song.primaryArtists}
+                                                </div>
+
+                                                <div className="flex gap-2">
+                                                    <Button
+                                                        className="text-sm cursor-pointer"
+                                                        onClick={() =>
+                                                            play(song.downloadUrl?.[0]?.link)
+                                                        }
+                                                    >
+                                                        <Play size={16} />
+                                                    </Button>
+                                                    <Button
+                                                        className="text-sm cursor-pointer"
+                                                        onClick={pause}
+                                                    >
+                                                        <Pause size={16} />
+                                                    </Button>
+                                                    <Button
+                                                        className="bg-[#18B309] hover:bg-[#148C08] text-sm coursor-pointer"
+                                                        onClick={() => selectSong(song)}
+                                                    >
+                                                        Choisir
+                                                    </Button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </ScrollArea>
                         </div>
-
-                        {loading && <div className="text-white text-center">Loading...</div>}
-                        {error && <div className="text-red-500 text-center">{error}</div>}
-
-                        <ScrollArea className="max-h-96 mt-4">
-                            <ul className="space-y-4">
-                                {results.map((song, index) => (
-                                    <li
-                                        key={index}
-                                        className="bg-gray-700 p-4 rounded"
-                                    >
-                                        <img
-                                            src={song.image?.[0]?.link}
-                                            className="w-full h-48 object-cover rounded mb-2"
-                                        />
-                                        <div className="text-white font-bold">{song.name}</div>
-                                        <div className="text-gray-300 text-sm">
-                                            {song.primaryArtists}
-                                        </div>
-
-                                        <div className="flex gap-2 mt-3">
-                                            <Button
-                                                onClick={() =>
-                                                    play(song.downloadUrl?.[0]?.link)
-                                                }
-                                            >
-                                                PLAY
-                                            </Button>
-                                            <Button
-                                                className="bg-green-500 hover:bg-green-600"
-                                                onClick={() => selectSong(song)}
-                                            >
-                                                SELECT
-                                            </Button>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        </ScrollArea>
-                    </DialogContent>
-                </Dialog>
-                {favorites.every(f => f) && (
-                    <div className="flex justify-center mt-12">
-                        <Button className="w-16 h-16 rounded-full text-2xl bg-green-500">
-                            <Check />
-                        </Button>
                     </div>
+                )}
+
+                {favorites.every(f => f) && (
+                    <button
+                        className="fixed bottom-8 right-8 flex items-center justify-center p-6 rounded-full bg-[#18B309] text-white shadow-lg hover:scale-110 transition-transform cursor-pointer"
+                    >
+                        <Check size={36} className="text-black"/>
+                    </button>
                 )}
             </div>
         </div>
