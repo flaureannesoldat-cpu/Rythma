@@ -1,270 +1,231 @@
 'use client'
-import React, { useEffect, useState } from 'react';
-import Head from 'next/head';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Card } from '@/components/ui/card';
+
+import { useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { Play, Pause, Trash2, Check, CirclePlus, X } from "lucide-react"
 
 interface Song {
-    name: string;
-    primaryArtists: string;
-    downloadUrl: Array<{ quality: string; link: string }>;
-    image: Array<{ quality: string; link: string }>;
+    name: string
+    primaryArtists: string
+    downloadUrl: { quality: string; link: string }[]
+    image: { quality: string; link: string }[]
 }
 
-const Home = () => {
-    const [favorites, setFavorites] = useState<(Song | null)[]>([null, null, null]);
-    const [showSearch, setShowSearch] = useState(false);
-    const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
+export default function FavoriteMusic() {
+    const [favorites, setFavorites] = useState<(Song | null)[]>([null, null, null])
+    const [showSearch, setShowSearch] = useState(false)
+    const [selectedSlot, setSelectedSlot] = useState<number | null>(null)
 
-    useEffect(() => {
-        window.playSong = playSong;
-        
-        const handleAddFavorite = (event: CustomEvent) => {
-            const { song, slotIndex } = event.detail;
-            setFavorites((prevFavorites) => {
-                const newFavorites = [...prevFavorites];
-                newFavorites[slotIndex] = song;
-                return newFavorites;
-            });
-            setShowSearch(false);
-        };
-        
-        window.addEventListener('addFavorite', handleAddFavorite as EventListener);
-        
-        return () => {
-            delete window.playSong;
-            window.removeEventListener('addFavorite', handleAddFavorite as EventListener);
-        };
-    }, []);
+    const [query, setQuery] = useState('')
+    const [results, setResults] = useState<Song[]>([])
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState<string | null>(null)
 
-    const removeFromFavorites = (slotIndex: number) => {
-        const newFavorites = [...favorites];
-        newFavorites[slotIndex] = null;
-        setFavorites(newFavorites);
-    };
+    const audioRef = useRef<HTMLAudioElement>(null)
+
+    function play(src?: string) {
+        if (!src || !audioRef.current) return
+        audioRef.current.src = src
+        audioRef.current.play()
+    }
+
+    function pause() {
+        if (audioRef.current) {
+            audioRef.current.pause();
+        }
+    }
+
+    async function searchSongs() {
+        if (!query.trim()) return
+
+        setLoading(true)
+        setError(null)
+        setResults([])
+
+        try {
+            const res = await fetch(
+                `http://localhost:3001/api/music/search?query=${encodeURIComponent(query)}`
+            )
+            const data = await res.json()
+            setResults(data?.data?.results || [])
+            setLoading(false)
+        } catch {
+            setError('Erreur lors de la recherche')
+            setLoading(false)
+        }
+    }
+
+    function selectSong(song: Song) {
+        if (selectedSlot === null) return
+        setFavorites(prev => {
+            const copy = [...prev]
+            copy[selectedSlot] = song
+            return copy
+        })
+        setShowSearch(false)
+        setQuery('')
+        setResults([])
+    }
+
+    function removeFavorite(index: number) {
+        setFavorites(prev => {
+            const copy = [...prev]
+            copy[index] = null
+            return copy
+        })
+    }
 
     return (
-        <div className="min-h-screen" style={{
-            backgroundImage: 'url("/background.jpg")',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundAttachment: 'fixed'
-        }}>
-            <Head>
-                <title>Music Favorites</title>
-            </Head>
+        <div className="min-h-screen bg-cover bg-center bg-fixed bg-black" style={{ backgroundImage: 'url("/background.png")' }}>
+            <audio ref={audioRef} />
 
             <div className="container mx-auto p-8">
-                <h1 className="text-white text-4xl font-bold text-center mb-16 mt-8">
-                    Choisi tes 3 musiques préférées
+                <h1 className="text-white text-6xl font-bold text-center my-20">
+                    Choisis tes 3 musiques préférées
                 </h1>
-
-                <div className="flex justify-center gap-8 mb-12 flex-wrap">
+                <div className="flex justify-center gap-14 mb-12 flex-wrap">
                     {favorites.map((song, index) => (
-                        <div key={index} className="relative">
+                        <div key={index}>
                             {song ? (
-                                <Card className="bg-gray-700 border-0 p-6 w-64 h-72 flex flex-col items-center justify-center text-center">
-                                    <img
-                                        src={song.image[0]?.link}
-                                        alt={song.name}
-                                        className="w-48 h-48 rounded-lg mb-4 object-cover"
-                                    />
-                                    <h3 className="text-white font-bold text-sm truncate w-full">
-                                        {song.name}
-                                    </h3>
-                                    <p className="text-gray-300 text-xs truncate w-full">
-                                        {song.primaryArtists}
-                                    </p>
-                                    <Button
-                                        onClick={() => removeFromFavorites(index)}
-                                        variant="destructive"
-                                        className="mt-4 text-sm"
+                                <div className="flex flex-col items-center gap-10">
+                                    <div className="bg-[#2e2e2e] border border-white/20 w-80 h-100 rounded-xl p-4 flex flex-col items-center hover:scale-[0.98] transition"
+                                        onMouseEnter={() => play(song.downloadUrl?.[0]?.link)}
+                                        onMouseLeave={() => pause()}
                                     >
-                                        Remove
-                                    </Button>
-                                </Card>
+                                        <img
+                                            src={song.image?.[0]?.link}
+                                            className="w-full h-auto object-cover rounded-xl mb-3"
+                                        />
+                                        <div className="text-white text-2xl font-bold w-full text-center">
+                                            {song.name}
+                                        </div>
+                                        <div className="text-gray-300 text-lg w-full text-center">
+                                            {song.primaryArtists}
+                                        </div>
+                                    </div>
+                                    <div 
+                                        className="bg-[#C57777] p-5 rounded-full cursor-pointer hover:scale-[1.10] transition flex items-center justify-center"
+                                        onClick={() => removeFavorite(index)}
+                                    >
+                                        <Trash2 size={28} color="#872121"/>
+                                    </div>
+                                </div>
                             ) : (
-                                <Button
+                                <button
                                     onClick={() => {
-                                        setSelectedSlot(index);
-                                        setShowSearch(true);
+                                        setSelectedSlot(index)
+                                        setShowSearch(true)
                                     }}
-                                    variant="outline"
-                                    className="bg-gray-600 hover:bg-gray-700 border-0 rounded-lg p-6 w-64 h-72 flex flex-col items-center justify-center text-center transition-all"
+                                    className="w-80 h-50 rounded-2xl bg-gray-500/40 from-gray-700 to-gray-800 flex flex-col items-center justify-center gap-4 transition hover:scale-[1.05] cursor-pointer"
                                 >
-                                    <div className="text-white text-5xl mb-4">+</div>
-                                    <span className="text-gray-300 font-semibold">Add Music</span>
-                                </Button>
+                                    <CirclePlus size={70} className="text-gray-300" />
+                                    <h1 className="text-xl text-white font-medium tracking-wide">Ajouter une musique</h1>
+                                </button>
                             )}
                         </div>
                     ))}
                 </div>
 
-                <audio id="audioPlayer" className="hidden"></audio>
-
-                <Dialog open={showSearch} onOpenChange={setShowSearch}>
-                    <DialogContent className="bg-gray-800 border-gray-700">
-                        <DialogHeader>
-                            <DialogTitle className="text-white">Search Songs</DialogTitle>
-                        </DialogHeader>
-
-                        <div className="space-y-4">
-                            <Input
-                                id="Search"
-                                className="bg-gray-700 border-gray-600 text-white placeholder-gray-400"
-                                onKeyPress={(e) => e.key === 'Enter' && SearchSongs(selectedSlot!)}
-                                placeholder="Enter song name"
-                                autoFocus
-                            />
-                            <Button
-                                onClick={() => SearchSongs(selectedSlot!)}
-                                className="w-full bg-green-500 hover:bg-green-600"
+                {showSearch && (
+                    <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50">
+                        <div className="relative w-full max-w-2xl max-h-[40rem] bg-[#2e2e2e] border border-white/20 p-8 rounded-2xl flex flex-col">
+                            <button
+                                onClick={() => setShowSearch(false)}
+                                className="absolute top-3 right-3 p-1 rounded-lg hover:bg-red-500/30 cursor-pointer transition-colors"
                             >
-                                Search
-                            </Button>
+                                <X size={30} color="white" />
+                            </button>
+
+                            <h1 className="text-white text-3xl font-bold mb-6 text-center">
+                                Recherche une musique
+                            </h1>
+                            <div className="flex gap-3 mb-6">
+                                <Input
+                                    value={query}
+                                    onChange={e => setQuery(e.target.value)}
+                                    onKeyDown={e => e.key === 'Enter' && searchSongs()}
+                                    placeholder="Nom du titre ou de l'artiste"
+                                    className="bg-[#2a2a2a] border-white/10 text-white"
+                                />
+                                <Button
+                                    onClick={searchSongs}
+                                    className="bg-[#18B309] text-black hover:bg-[#148C08] font-semibold cursor-pointer"
+                                >
+                                    Recherche
+                                </Button>
+                            </div>
+
+                            {loading && (
+                                <div className="text-white text-center py-6">
+                                    Recherche en cours…
+                                </div>
+                            )}
+                            {error && (
+                                <div className="text-red-500 text-center py-4">
+                                    {error}
+                                </div>
+                            )}
+
+                            <ScrollArea className="flex-1 overflow-y-auto pr-2">
+                                <div className="grid grid-cols-1 gap-4">
+                                    {results.map((song, index) => (
+                                        <div
+                                            key={index}
+                                            className="flex gap-4 bg-[#2a2a2a] p-4 rounded-xl hover:bg-[#333333] transition"
+                                        >
+                                            <img
+                                                src={song.image?.[0]?.link}
+                                                className="w-24 h-24 rounded-lg"
+                                            />
+                                            <div className="flex-1">
+                                                <div className="text-white font-bold text-lg">
+                                                    {song.name}
+                                                </div>
+                                                <div className="text-gray-400 text-sm mb-3">
+                                                    {song.primaryArtists}
+                                                </div>
+
+                                                <div className="flex gap-2">
+                                                    <Button
+                                                        className="text-sm cursor-pointer"
+                                                        onClick={() =>
+                                                            play(song.downloadUrl?.[0]?.link)
+                                                        }
+                                                    >
+                                                        <Play size={16} />
+                                                    </Button>
+                                                    <Button
+                                                        className="text-sm cursor-pointer"
+                                                        onClick={pause}
+                                                    >
+                                                        <Pause size={16} />
+                                                    </Button>
+                                                    <Button
+                                                        className="bg-[#18B309] hover:bg-[#148C08] text-sm coursor-pointer"
+                                                        onClick={() => selectSong(song)}
+                                                    >
+                                                        Choisir
+                                                    </Button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </ScrollArea>
                         </div>
-
-                        <div id="loading" className="hidden text-white text-center">Loading...</div>
-                        <div id="error" className="hidden text-red-500 text-center"></div>
-
-                        <ScrollArea className="max-h-96 rounded-md border border-gray-700">
-                            <ul id="playlist" className="p-4 space-y-3"></ul>
-                        </ScrollArea>
-                    </DialogContent>
-                </Dialog>
-
-                {/* Continue Button */}
-                {favorites.every(f => f !== null) && (
-                    <div className="flex justify-center mt-12">
-                        <Button
-                            size="lg"
-                            className="bg-green-500 hover:bg-green-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl"
-                        >
-                            ✓
-                        </Button>
                     </div>
+                )}
+
+                {favorites.every(f => f) && (
+                    <button
+                        className="fixed bottom-8 right-8 flex items-center justify-center p-6 rounded-full bg-[#18B309] text-white shadow-lg hover:scale-110 transition-transform cursor-pointer"
+                    >
+                        <Check size={36} className="text-black"/>
+                    </button>
                 )}
             </div>
         </div>
-    );
-};
-
-export default Home;
-
-function playSong(songSrc: string, songimg: string) {
-    const audioPlayer = document.getElementById("audioPlayer") as HTMLAudioElement;
-    if (audioPlayer) {
-        audioPlayer.src = songSrc;
-        audioPlayer.play();
-    }
-}
-
-function SearchSongs(slotIndex: number) {
-    const SearchSong = document.getElementById("Search") as HTMLInputElement;
-    const query = SearchSong?.value.toLowerCase().trim();
-
-    if (!query) {
-        alert("Please enter a song name");
-        return;
-    }
-
-    const loading = document.getElementById("loading");
-    const errorDiv = document.getElementById("error");
-    const playlist = document.getElementById("playlist");
-
-    if (loading) loading.style.display = "block";
-    if (errorDiv) errorDiv.style.display = "none";
-    if (playlist) playlist.innerHTML = "";
-
-    const apiUrl = `http://localhost:3001/api/music/search?query=${encodeURIComponent(query)}`;
-
-    fetch(apiUrl, { method: "GET" })
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then((songData) => {
-            if (loading) loading.style.display = "none";
-
-            if (!songData.data || !songData.data.results || songData.data.results.length === 0) {
-                if (errorDiv) {
-                    errorDiv.textContent = "No songs found. Try a different search.";
-                    errorDiv.style.display = "block";
-                }
-                return;
-            }
-
-            for (const song of songData.data.results) {
-                const songName = song.name;
-                const artistName = song.primaryArtists;
-                const imageUrl = song.image?.[0]?.link || "https://via.placeholder.com/500x500?text=No+Image";
-                const previewUrl = song.downloadUrl?.[0]?.link || "";
-
-                if (imageUrl) {
-                    const safeImageUrl = imageUrl.replace(/"/g, "&quot;");
-                    const safePreviewUrl = previewUrl.replace(/'/g, "\\'");
-                    const safeSongName = songName.replace(/'/g, "\\'");
-                    const safeArtistName = artistName.replace(/'/g, "\\'");
-
-                    playlist!.innerHTML += `<li class="bg-gray-700 hover:bg-gray-600 p-4 rounded-lg cursor-pointer transition-all hover:scale-105 flex flex-col">
-                        <img src="${imageUrl}" alt="${songName}" class="w-full h-64 rounded-lg object-contain mb-3">
-                        <div class="flex-1 text-center w-full mb-2">
-                            <div class="text-white text-sm font-bold line-clamp-2 mb-1">${songName}</div>
-                            <div class="text-gray-300 text-xs line-clamp-1">${artistName}</div>
-                        </div>
-                        <div class="flex gap-2 mt-2 w-full">
-                            ${previewUrl ? `
-                                <button class="flex-1 bg-blue-500 hover:bg-blue-600 text-white rounded p-2 text-sm font-semibold transition-colors flex items-center justify-center" onclick="playPreview('${safePreviewUrl}')">PLAY</button>
-                                <button class="flex-1 bg-red-500 hover:bg-red-600 text-white rounded p-2 text-sm font-semibold transition-colors flex items-center justify-center" onclick="pauseSong()">STOP</button>
-                            ` : '<div class="flex-1 text-gray-400 text-xs text-center p-2">No preview available</div>'}
-                        </div>
-                        <button onclick="selectSong('${safeSongName}', '${safeArtistName}', '${safeImageUrl}', ${slotIndex})" class="w-full mt-2 bg-green-500 hover:bg-green-600 text-white font-semibold p-2 rounded transition-colors">SELECT</button>
-                    </li>`;
-                }
-            }
-        })
-        .catch((error) => {
-            if (loading) loading.style.display = "none";
-            console.error("Error:", error);
-            if (errorDiv) {
-                errorDiv.textContent = "Error: " + error.message;
-                errorDiv.style.display = "block";
-            }
-        });
-}
-
-if (typeof window !== 'undefined') {
-    (window as any).playPreview = function(previewUrl: string) {
-        const audioPlayer = document.getElementById("audioPlayer") as HTMLAudioElement;
-        if (audioPlayer) {
-            audioPlayer.src = previewUrl;
-            audioPlayer.play();
-        }
-    };
-
-    (window as any).pauseSong = function() {
-        const audioPlayer = document.getElementById("audioPlayer") as HTMLAudioElement;
-        if (audioPlayer) {
-            audioPlayer.pause();
-        }
-    };
-
-    (window as any).selectSong = function(songName: string, artistName: string, imageUrl: string, slotIndex: number) {
-        const song: Song = {
-            name: songName,
-            primaryArtists: artistName,
-            downloadUrl: [{ quality: "320kbps", link: "" }],
-            image: [{ quality: "500x500", link: imageUrl }]
-        };
-        
-        const event = new CustomEvent('addFavorite', { 
-            detail: { song, slotIndex } 
-        });
-        window.dispatchEvent(event);
-    };
+    )
 }
