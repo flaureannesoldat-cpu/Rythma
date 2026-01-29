@@ -40,8 +40,9 @@ async function initDatabase() {
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 rating INT NOT NULL,
                 comment VARCHAR(255) NOT NULL,
-                user VARCHAR(100) DEFAULT 'Unknown',
-                createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                user_id INT NOT NULL,
+                createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
             );
         `);
 

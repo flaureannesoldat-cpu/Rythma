@@ -11,7 +11,8 @@ export default function Post() {
     const [error, setError] = useState("");
     const [posts, setPosts] = useState([]);
 
-    const username = "Unkown (à changer)";
+    const username = localStorage.getItem("username");
+    const userId = parseInt(localStorage.getItem("userId"));;
 
     const handleSubmitPost = async (e) => {
         e.preventDefault();
@@ -26,6 +27,7 @@ export default function Post() {
             rating,
             comment,
             createdAt: new Date().toISOString(),
+            userId
         };
 
         try {
@@ -103,7 +105,7 @@ export default function Post() {
                         className="bg-[#2e2e2e] p-4 rounded-xl border border-white/10 text-white"
                     >
                     <div className="flex justify-between mb-2">
-                        <span className="font-semibold">{post.user}</span>
+                        <span className="font-semibold">{post.name}</span>
                         <span className="text-[#18B309] font-bold">
                             {post.rating}/5
                         </span>

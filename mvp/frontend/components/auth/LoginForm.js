@@ -32,7 +32,10 @@ export default function LoginForm() {
 
 
         if (response.ok) {
-            router.push('/feed')
+
+            localStorage.setItem("userId", data.user.id);
+            localStorage.setItem("username", data.user.name);
+            router.push('/feed');
         } else {
             setError(data.message || "Erreur lors de la connexion");
         }

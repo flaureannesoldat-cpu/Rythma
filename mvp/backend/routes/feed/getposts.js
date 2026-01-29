@@ -6,7 +6,7 @@ router.get('/', async (req, res) => {
 
     try {
         const pool = getPool();
-        const [rows] = await pool.execute('SELECT * FROM post');
+        const [rows] = await pool.execute('SELECT post.comment, post.rating, post.createdAt, user.name FROM post JOIN user ON post.user_id = user.id ORDER BY post.createdAt DESC;');
         res.json(rows);
 
     } catch (err) {
