@@ -39,7 +39,9 @@ async function initDatabase() {
             CREATE TABLE IF NOT EXISTS post (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 rating INT NOT NULL,
-                comment VARCHAR(255) NOT NULL
+                comment VARCHAR(255) NOT NULL,
+                user VARCHAR(100) DEFAULT 'Unknown',
+                createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         `);
 

@@ -67,7 +67,7 @@ export default function Post() {
 
     const fetchPosts = async () => {
         try {
-            const res = await fetch("http://localhost:3001/api/feed/posts");
+            const res = await fetch("http://localhost:3001/api/getposts");
             const data = await res.json();
             setPosts(data);
         } catch (err) {
@@ -118,7 +118,7 @@ export default function Post() {
                 ))}
             </div>
 
-            
+
 
 
             {isOpen && (
