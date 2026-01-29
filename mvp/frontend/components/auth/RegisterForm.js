@@ -34,7 +34,7 @@ export default function Register() {
         const data = await response.json();
 
         if (response.ok) {
-            router.push('/login')
+            router.push('/favMusic')
         } else {
             setError(data.message || "Erreur lors de la connexion");
         }
