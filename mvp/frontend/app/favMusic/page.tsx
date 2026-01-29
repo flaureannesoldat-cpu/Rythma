@@ -219,11 +219,12 @@ export default function FavoriteMusic() {
                 )}
 
                 {favorites.every(f => f) && (
-                    <button
+                    <a
                         className="fixed bottom-8 right-8 flex items-center justify-center p-6 rounded-full bg-[#18B309] text-white shadow-lg hover:scale-110 transition-transform cursor-pointer"
+                        href="login"
                     >
                         <Check size={36} className="text-black"/>
-                    </button>
+                    </a>
                 )}
             </div>
         </div>
