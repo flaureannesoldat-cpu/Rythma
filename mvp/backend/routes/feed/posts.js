@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server');
 
-async function addPost( rating, comment, userId) {
+async function addPost( rating, comment, userId, musicTitle, musicArtist, musicCover) {
     try {
         const pool = getPool();
         const result = await pool.execute(
-            'INSERT INTO post (rating, comment, user_id ) VALUES (?, ?, ?)',
-            [rating, comment, userId]
+            'INSERT INTO post (rating, comment, user_id, musicTitle, musicArtist, musicCover ) VALUES (?, ?, ?, ?, ?, ?)',
+            [rating, comment, userId, musicTitle, musicArtist, musicCover]
         );
         return result;
     } catch (err) {
@@ -20,7 +20,7 @@ router.post('/', async (req, res) => {
     try {
         console.log('[*] Requête post reçue :', req.body);
 
-        const {rating, comment, userId} = req.body;
+        const {rating, comment, userId, musicTitle, musicArtist, musicCover} = req.body;
         //const userId = req.user.id;
 
         if (!rating || !comment) {
@@ -30,7 +30,7 @@ router.post('/', async (req, res) => {
             });
         }
 
-        const result = await addPost(rating, comment, userId);
+        const result = await addPost(rating, comment, userId, musicTitle, musicArtist, musicCover);
 
         return res.json({
             success: true,

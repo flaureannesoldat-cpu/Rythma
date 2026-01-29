@@ -11,6 +11,15 @@ export default function Post() {
     const [error, setError] = useState("");
     const [posts, setPosts] = useState([]);
 
+    const [showMusicSearch, setShowMusicSearch] = useState(false);
+    const [selectedMusic, setSelectedMusic] = useState(null);
+
+    const [query, setQuery] = useState("");
+    const [results, setResults] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [musicError, setMusicError] = useState(null);
+
+
     const username = localStorage.getItem("username");
     const userId = parseInt(localStorage.getItem("userId"));;
 
@@ -27,7 +36,11 @@ export default function Post() {
             rating,
             comment,
             createdAt: new Date().toISOString(),
-            userId
+            userId,
+
+            musicTitle: selectedMusic?.name || null,
+            musicArtist: selectedMusic?.primaryArtists || null,
+            musicCover: selectedMusic?.image?.[0]?.link || null
         };
 
         try {
@@ -81,6 +94,34 @@ export default function Post() {
         fetchPosts();
     }, []);
 
+    async function searchSongs() {
+    if (!query.trim()) return;
+
+    setLoading(true);
+    setMusicError(null);
+    setResults([]);
+
+    try {
+        const res = await fetch(
+            `http://localhost:3001/api/music/search?query=${encodeURIComponent(query)}`
+        );
+        const data = await res.json();
+        setResults(data?.data?.results || []);
+        setLoading(false);
+    } catch {
+        setMusicError("Erreur lors de la recherche");
+        setLoading(false);
+    }
+}
+
+function selectSong(song) {
+    setSelectedMusic(song);
+    setShowMusicSearch(false);
+    setQuery("");
+    setResults([]);
+}
+
+
     return (
         <div>
             <button
@@ -116,7 +157,21 @@ export default function Post() {
                     <p className="text-xs text-gray-500 mt-2">
                         {new Date(post.createdAt).toLocaleString()}
                     </p>
+                    {post.musicTitle && (
+  <div className="flex gap-3 mt-3 bg-[#1f1f1f] p-3 rounded-xl">
+    <img 
+      src={post.musicCover}
+      className="w-14 h-14 rounded-lg"
+    />
+    <div>
+      <p className="text-white font-semibold">{post.musicTitle}</p>
+      <p className="text-gray-400 text-sm">{post.musicArtist}</p>
+    </div>
+  </div>
+)}
+
                 </div>
+                
                 ))}
             </div>
 
@@ -137,10 +192,28 @@ export default function Post() {
                             onSubmit={handleSubmitPost}
                         >
                             <div className="flex items-center gap-8 w-[520px]">
-                                <div className="flex flex-col items-center justify-center w-38 h-38 bg-[#18B309] rounded-xl shadow-xl text-black font-semibold">
-                                    <Plus size={36} />
-                                    <span className="mt-2">Ajouter</span>
-                                </div>
+                                
+                               <div
+                                onClick={() => setShowMusicSearch(true)}
+                                    className="flex flex-col items-center justify-center w-38 h-38 bg-[#18B309] rounded-xl shadow-xl text-black font-semibold cursor-pointer hover:scale-105 transition"
+                                    >
+                                        <Plus size={36} />
+                            <span className="mt-2">Ajouter</span>
+                                        </div>
+
+                                {selectedMusic && (
+                                    <div className="flex items-center gap-4 bg-[#1f1f1f] p-3 rounded-xl mb-4 w-full">
+                                        <img 
+                                            src={selectedMusic.image?.[0]?.link}
+                                            className="w-16 h-16 rounded-lg"
+                                        />
+                                        <div>
+                                            <p className="text-white font-semibold">{selectedMusic.name}</p>
+                                            <p className="text-gray-400 text-sm">{selectedMusic.primaryArtists}</p>
+                                        </div>
+                                    </div>
+                                )}
+
                                 <div>
                                     <div className="flex gap-2 mt-4">
                                         {[1,2,3,4,5].map((star) => (
@@ -177,6 +250,73 @@ export default function Post() {
                     </div>
                 </div>
             )}
+            {showMusicSearch && (
+            <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50">
+            <div className="relative w-full max-w-2xl max-h-[40rem] bg-[#2e2e2e] border border-white/20 p-8 rounded-2xl flex flex-col">
+                
+                <button
+                    onClick={() => setShowMusicSearch(false)}
+                    className="absolute top-3 right-3 p-1 rounded-lg hover:bg-red-500/30 cursor-pointer transition-colors"
+                >
+                    <X size={30} color="white" />
+                </button>
+
+                    <h1 className="text-white text-3xl font-bold mb-6 text-center">
+                        Recherche une musique
+                    </h1>
+
+            <div className="flex gap-3 mb-6">
+                <input
+                    value={query}
+                    onChange={e => setQuery(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && searchSongs()}
+                    placeholder="Nom du titre ou de l'artiste"
+                    className="flex-1 bg-[#2a2a2a] border border-white/10 text-white px-4 py-2 rounded-lg"
+                />
+                <button
+                    onClick={searchSongs}
+                    className="bg-[#18B309] text-black px-5 rounded-lg font-semibold"
+                >
+                    Recherche
+                </button>
+            </div>
+
+            {loading && <p className="text-white text-center">Recherche en cours...</p>}
+            {musicError && <p className="text-red-500 text-center">{musicError}</p>}
+
+            <div className="flex-1 overflow-y-auto pr-2 space-y-3">
+                {results.map((song, index) => (
+                    <div
+                        key={index}
+                        className="flex gap-4 bg-[#2a2a2a] p-4 rounded-xl hover:bg-[#333] transition"
+                    >
+                        <img
+                            src={song.image?.[0]?.link}
+                            className="w-20 h-20 rounded-lg"
+                        />
+                        <div className="flex-1">
+                            <div className="text-white font-bold">
+                                {song.name}
+                            </div>
+                            <div className="text-gray-400 text-sm mb-2">
+                                {song.primaryArtists}
+                            </div>
+                            <button
+                                onClick={() => selectSong(song)}
+                                className="bg-[#18B309] text-black px-4 py-1 rounded-lg font-semibold"
+                            >
+                                Choisir
+                            </button>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+)}
+
+
         </div>
     );
 };
+

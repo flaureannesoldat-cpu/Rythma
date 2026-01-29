@@ -42,6 +42,9 @@ async function initDatabase() {
                 comment VARCHAR(255) NOT NULL,
                 user_id INT NOT NULL,
                 createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                musicTitle VARCHAR(255),
+                musicArtist VARCHAR(255),
+                musicCover TEXT,
                 FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
             );
         `);
