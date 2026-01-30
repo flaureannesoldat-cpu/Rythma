@@ -139,7 +139,7 @@ export default function Post() {
                 <Plus size={36} className="text-black"/>
             </button>
 
-            <div className="max-w-4xl mx-auto mt-8 divide-y divide-white/10">
+            <div className="max-w-4xl mx-auto pt-4 divide-y divide-white/10">
                 {posts.length === 0 && (
                     <p className="text-gray-500 text-center py-6 text-sm">
                         Aucun post pour le moment
