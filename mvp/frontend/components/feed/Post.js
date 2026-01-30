@@ -211,25 +211,25 @@ export default function Post() {
                             onSubmit={handleSubmitPost}
                         >
                             <div className="flex items-center gap-8 w-[520px]"> 
-<div className="flex flex-col items-center justify-center w-[152px] h-[152px] rounded-xl">
-    {selectedMusic ? (
-        <>
-            <img 
-                src={selectedMusic.image?.[0]?.link}
-                className="w-full h-auto rounded-lg"
-            />
-            <span className="mt-2 text-white text-center whitespace-nowrap">{selectedMusic.name}</span>
-        </>
-    ) : (
-        <div
-            onClick={() => setShowMusicSearch(true)}
-            className="flex flex-col items-center justify-center w-full h-full bg-[#18B309] rounded-xl shadow-xl cursor-pointer hover:scale-105 transition"
-        >
-            <Plus size={36} />
-            <span className="mt-2">Ajouter</span>
-        </div>
-    )}
-</div>
+                                <div className="flex flex-col items-center justify-center w-[152px] h-[152px] rounded-xl">
+                                    {selectedMusic ? (
+                                        <>
+                                            <img 
+                                                src={selectedMusic.image?.[0]?.link}
+                                                className="w-full h-auto rounded-lg"
+                                            />
+                                            <span className="mt-2 text-white text-center whitespace-nowrap">{selectedMusic.name}</span>
+                                        </>
+                                    ) : (
+                                        <div
+                                            onClick={() => setShowMusicSearch(true)}
+                                            className="flex flex-col items-center justify-center w-full h-full bg-[#18B309] rounded-xl shadow-xl cursor-pointer hover:scale-105 transition"
+                                        >
+                                            <Plus size={36} />
+                                            <span className="mt-2">Ajouter</span>
+                                        </div>
+                                    )}
+                                </div>
                                 <div>
                                     <div className="flex gap-2 mt-4">
                                         {[1,2,3,4,5].map((star) => (
