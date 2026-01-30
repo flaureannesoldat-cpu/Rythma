@@ -19,9 +19,16 @@ export default function Post() {
     const [loading, setLoading] = useState(false);
     const [musicError, setMusicError] = useState(null);
 
+    const [username, setUsername] = useState(null);
+    const [userId, setUserId] = useState(null);
 
-    const username = localStorage.getItem("username");
-    const userId = parseInt(localStorage.getItem("userId"));;
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            setUsername(localStorage.getItem("username"));
+            setUserId(Number(localStorage.getItem("userId")));
+        }
+    }, []);
+
 
     const handleSubmitPost = async (e) => {
         e.preventDefault();
@@ -84,10 +91,11 @@ export default function Post() {
         try {
             const res = await fetch("http://localhost:3001/api/getposts");
             const data = await res.json();
-            setPosts(data);
+            const safePosts = Array.isArray(data) ? data : data.posts ?? [];
+            setPosts(safePosts);
         } catch (err) {
             console.error("Erreur posts", err);
-        }
+        } 
     };
 
     useEffect(() => {
