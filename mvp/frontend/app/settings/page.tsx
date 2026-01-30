@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
+import Navbar from "../../components/settings/Navbar";
+import Sidebar from "../../components/settings/Sidebar";
 
 export default function Settings() {
   const [profileImage, setProfileImage] = useState("/User.png");
@@ -50,8 +50,8 @@ export default function Settings() {
 
   return (
     <>
-      <div className="w-[1920px] h-[1080px] bg-[rgba(28,28,28,1)] fixed top-0 left-0 overflow-hidden">
-        <div className="absolute left-[580px] top-0 w-[1050px] h-[1080px] bg-[rgba(58,61,69,1)] z-[1]">
+      <div className="w-screen h-screen bg-[rgba(28,28,28,1)] fixed top-0 left-0 overflow-hidden">
+        <div className="absolute left-[580px] top-0 w-[1050px] h-screen bg-[rgba(58,61,69,1)] z-[1]">
           <div className="absolute left-[50px] top-[174px] w-20 h-[72px]">
             <img src={activeSection === "profile" ? "/User1.png" : activeSection === "music" ? "/Music2.png" : "/SettingsW.png"} alt="Logo" className="w-full h-full object-contain" />
           </div>
